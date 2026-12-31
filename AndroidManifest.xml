@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Runs under the UID of the phone process, whose permissions it uses: com.android.phone requests
+     them for the UID. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.type10.mediatekims"
+    android:sharedUserId="android.uid.phone">
+
+    <application
+        android:label="Open IMS service"
+        android:directBootAware="true"
+        android:defaultToDeviceProtectedStorage="true">
+        <service
+            android:name="org.type10.mediatekims.OpenMediatekImsService"
+            android:directBootAware="true"
+            android:exported="true"
+            android:permission="android.permission.BIND_IMS_SERVICE">
+            <!-- What Android creates for every slot of the phone, also for an empty one. -->
+            <meta-data
+                android:name="android.telephony.ims.MMTEL_FEATURE"
+                android:value="true" />
+            <meta-data
+                android:name="android.telephony.ims.EMERGENCY_MMTEL_FEATURE"
+                android:value="true" />
+            <intent-filter>
+                <action android:name="android.telephony.ims.ImsService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>
